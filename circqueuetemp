@@ -1,0 +1,139 @@
+
+#include <iostream>
+using namespace std;
+
+template <class T>
+class Queue
+{
+public:
+    T *arr;
+    int front, rear, size;
+
+    Queue(int arrSize = 10)
+    {
+        size = arrSize;
+        arr = new T[size];
+        front = -1;
+        rear = -1;
+    }
+
+    bool isEmpty()
+    {
+        return (front == -1 && rear == -1);
+    }
+
+    bool isFull()
+    {
+        return ((rear + 1) % size == front);
+    }
+
+    void enqueue(T value)
+    {
+        if (isFull())
+        {
+            cout << "Queue Overflow!!! (Queue is Full)\n";
+        }
+        else
+        {
+            if (front == -1)
+                front = 0;
+
+            rear = (rear + 1) % size;
+            arr[rear] = value;
+            cout << "Element enqueued : " << value << endl;
+        }
+    }
+
+    void dequeue()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue Underflow!!! (Queue is Empty)\n";
+        }
+        else if (front == rear)
+        {
+            cout << "Element dequeued : " << arr[front] << endl;
+            front = rear = -1;
+        }
+        else
+        {
+            cout << "Element dequeued : " << arr[front] << endl;
+            front = (front + 1) % size;
+        }
+    }
+
+    void showFront()
+    {
+        if (isEmpty())
+            cout << "Queue is Empty\n";
+        else
+            cout << "Front element : " << arr[front] << endl;
+    }
+
+    void displayQueue()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue is Empty\n";
+        }
+        else
+        {
+            cout << "Queue : ";
+            int i = front;
+            while (true)
+            {
+                cout << arr[i] << " ";
+                if (i == rear)
+                    break;
+                i = (i + 1) % size;
+            }
+            cout << endl;
+        }
+    }
+};
+
+int main()
+{
+    Queue<int> queue(5);
+    int choice, value;
+
+    do
+    {
+        cout << "\n1 - Enqueue element\n2 - Dequeue element\n3 - Show Front element\n4 - Display Queue\n5 - Exit\n";
+        cout << "Enter your choice : ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            cout << "Enter value : ";
+            cin >> value;
+            queue.enqueue(value);
+            queue.displayQueue();
+            break;
+
+        case 2:
+            queue.dequeue();
+            queue.displayQueue();
+            break;
+
+        case 3:
+            queue.showFront();
+            break;
+
+        case 4:
+            queue.displayQueue();
+            break;
+
+        case 5:
+            cout << "Exiting..." << endl;
+            break;
+
+        default:
+            cout << "Invalid Input!\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
